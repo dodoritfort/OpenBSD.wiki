@@ -1,5 +1,12 @@
 # Installer OpenBSD sur votre serveur Kimsufi
 
+## Etape 1 : Installer le système d'exploitation et obtenir des informations
+
+Une fois notre serveur Kimsufi en poche, nous devons commencer par installer un système d’exploitation. 
+Nous choisirons donc d’installer **Debian 7.10 (Wheezy) (oldstable) 64 bits**. Une fois l'installation terminée, nous recevons un mail avec les identifiants de connexion SSH.
+
+Nous nous connectons ensuite à notre serveur en SSH à l'aide du logiciel PuTTY.
+
 ```
 login as: root
 root@5.39.xx.xx's password:
@@ -14,6 +21,8 @@ eth0 IPv6 : 2001:41d0:x:xxxx::1/128
 Last login: Thu Mar 16 16:16:21 2017 from cache-ng.ovh.net
 ```
 
+Nous récupérons les informations concernant le processeur, l'objectif étant de vérifier si notre serveur utilise un processeur mono ou double coeurs.
+
 ```
 root@ns30xxxxx:~# dmesg | grep -i ^cpu
 CPU: Physical Processor ID: 0
@@ -22,6 +31,8 @@ CPU0: Thermal monitoring enabled (TM2)
 cpuidle: using governor ladder
 cpuidle: using governor menu
 ```
+
+Ensuite, récupérons les informations concernant l'adressage réseau.
 
 ```
 root@ns30xxxxx:~# ifconfig
@@ -46,6 +57,8 @@ lo        Link encap:Local Loopback
           RX bytes:54882 (53.5 KiB)  TX bytes:54882 (53.5 KiB)
 ```
 
+Et enfin les nameserver.
+
 ```
 root@ns30xxxxx:~# cat /etc/resolv.conf
 nameserver 127.0.0.1
@@ -53,7 +66,11 @@ nameserver 213.186.33.99
 search ovh.net
 ```
 
-__________
+Après quoi nous devons nous rendre sur notre interface client Kimsufi et paramétrer notre serveur pour qu'il démarre en mode rescue. Pour cela il suffit de cliquer sur le bouton **Netboot**, puis sur **Rescue** et enfin de sélectionner **rescue64-pro**. Valider en cliquant sur le bouton **Suivant**.
+
+Pour finir, nous cliquons sur le bouton **Redémarrer** pour faire un redémarrage à froid. L'opération prend quelques secondes/minutes.
+
+Lorsque le serveur a démarré en mode rescue, nous recevons à nouveau un mail avec les identifiants de connexion SSH. Nous les utilisons pour nous connecter à nouveau à notre serveur.
 
 ```
 login as: root
@@ -65,7 +82,11 @@ individual files in /usr/share/doc/*/copyright.
 
 Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
 permitted by applicable law.
+
+root@rescue:~#
 ```
+
+Nous allons créer un dossier /tmp et télécharger l'image _miniroot60.fs_ sur le site officiel de l'éditeur.
 
 ```
 root@rescue:~# wget -P /tmp/ http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/min                                                                                                                                              iroot60.fs
@@ -80,6 +101,8 @@ Saving to: ‘/tmp/miniroot60.fs’
 
 2017-03-16 17:21:30 (10.1 MB/s) - ‘/tmp/miniroot60.fs’ saved [4063232/4063232]
 ```
+
+Ensuite nous téléchargeons la signature SHA256.
 
 ```
 root@rescue:~# wget -P /tmp/ http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/SHA                                                                                                                                                            256
@@ -96,21 +119,27 @@ Saving to: ‘/tmp/SHA256’
 2017-03-16 17:21:53 (59.5 KB/s) - ‘/tmp/SHA256’ saved [1989/1989]
 ```
 
+Puis on compare la signature de l'archive et celle téléchargée. Si les deux sont identiques, c'est tout bon !
+
 ```
 root@rescue:~# sha256sum /tmp/miniroot60.fs; grep miniroot60.fs /tmp/SHA256 | cu                                                                                                                                                             t -d ' ' -f 4
 a6ff63e72ed9f45a211b0a57fb566e6f674242988e369209cd6b2a205d8bcec1  /tmp/miniroot6                                                                                                                                                             0.fs
 a6ff63e72ed9f45a211b0a57fb566e6f674242988e369209cd6b2a205d8bcec1
 ```
 
+Nous nous rendons dans le dossier _/tmp_.
+
 ```
 root@rescue:~# cd /tmp
 ```
 
+Nous lançons une machine virtuelle à l'aide de QEmu.
+
 ```
-root@rescue:/tmp# qemu-system-x86_64 -curses -drive file=miniroot60.fs -drive fi                                                                                                                                                             le=/dev/sda -net nic -net user
+root@rescue:/tmp# qemu-system-x86_64 -curses -drive file=miniroot60.fs -drive fi                                                                                                                                                           le=/dev/sda -net nic -net user
 ```
 
-__________
+Parfait ! L'installation de OpenBSD commence...
 
 ```
 Welcome to the OpenBSD/amd64 6.0 installation program.
