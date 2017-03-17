@@ -8,7 +8,7 @@ Nous choisirons donc d’installer **Debian 7.10 (Wheezy) (oldstable) 64 bits**.
 Nous nous connectons ensuite à notre serveur en SSH à l'aide du logiciel PuTTY.
 
 ```
-login as: **root**
+login as: root
 root@5.39.xx.xx's password:
 Debian GNU/Linux 7.11
 
