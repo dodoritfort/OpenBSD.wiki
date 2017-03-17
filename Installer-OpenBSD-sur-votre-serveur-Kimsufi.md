@@ -23,6 +23,8 @@ Last login: Thu Mar 16 16:16:21 2017 from cache-ng.ovh.net
 
 Nous récupérons les informations concernant le processeur, l'objectif étant de vérifier si notre serveur utilise un processeur mono ou double coeurs.
 
+> dmesg | grep -i ^cpu
+
 ```
 root@ns30xxxxx:~# dmesg | grep -i ^cpu
 CPU: Physical Processor ID: 0
@@ -33,6 +35,8 @@ cpuidle: using governor menu
 ```
 
 Ensuite, récupérons les informations concernant l'adressage réseau.
+
+> ifconfig
 
 ```
 root@ns30xxxxx:~# ifconfig
@@ -58,6 +62,8 @@ lo        Link encap:Local Loopback
 ```
 
 Et enfin les nameserver.
+
+> cat /etc/resolv.conf
 
 ```
 root@ns30xxxxx:~# cat /etc/resolv.conf
@@ -90,9 +96,11 @@ root@rescue:~#
 
 Nous allons créer un dossier /tmp et télécharger l'image _miniroot60.fs_ sur le site officiel de l'éditeur.
 
+> wget -P /tmp/ http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/miniroot60.fs
+
 ```
-root@rescue:~# wget -P /tmp/ http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/min                                                                                                                                              iroot60.fs
---2017-03-16 17:21:30--  http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/miniroo                                                                                                                                                             t60.fs
+root@rescue:~# wget -P /tmp/ http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/miniroot60.fs
+--2017-03-16 17:21:30--  http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/miniroot60.fs
 Resolving ftp.fr.openbsd.org (ftp.fr.openbsd.org)... 145.238.209.46
 Connecting to ftp.fr.openbsd.org (ftp.fr.openbsd.org)|145.238.209.46|:80... conn                                                                                                                                                             ected.
 HTTP request sent, awaiting response... 200 OK
@@ -106,12 +114,13 @@ Saving to: ‘/tmp/miniroot60.fs’
 
 Ensuite nous téléchargeons la signature SHA256.
 
+> wget -P /tmp/ http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/SHA256
+
 ```
-root@rescue:~# wget -P /tmp/ http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/SHA                                                                                                                                                            256
+root@rescue:~# wget -P /tmp/ http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/SHA256
 --2017-03-16 17:21:53--  http://ftp.fr.openbsd.org/pub/OpenBSD/6.0/amd64/SHA256
 Resolving ftp.fr.openbsd.org (ftp.fr.openbsd.org)... 145.238.209.46
-Connecting to ftp.fr.openbsd.org (ftp.fr.openbsd.org)|145.238.209.46|:80... conn
-ected.
+Connecting to ftp.fr.openbsd.org (ftp.fr.openbsd.org)|145.238.209.46|:80... connected.
 HTTP request sent, awaiting response... 200 OK
 Length: 1989 (1.9K) [application/octet-stream]
 Saving to: ‘/tmp/SHA256’
@@ -123,13 +132,17 @@ Saving to: ‘/tmp/SHA256’
 
 Puis on compare la signature de l'archive et celle téléchargée. Si les deux sont identiques, c'est tout bon !
 
+> sha256sum /tmp/miniroot60.fs; grep miniroot60.fs /tmp/SHA256 | cut -d ' ' -f 4
+
 ```
-root@rescue:~# sha256sum /tmp/miniroot60.fs; grep miniroot60.fs /tmp/SHA256 | cu                                                                                                                                                             t -d ' ' -f 4
+root@rescue:~# sha256sum /tmp/miniroot60.fs; grep miniroot60.fs /tmp/SHA256 | cut -d ' ' -f 4
 a6ff63e72ed9f45a211b0a57fb566e6f674242988e369209cd6b2a205d8bcec1  /tmp/miniroot6                                                                                                                                                             0.fs
 a6ff63e72ed9f45a211b0a57fb566e6f674242988e369209cd6b2a205d8bcec1
 ```
 
 Nous nous rendons dans le dossier _/tmp_.
+
+> cd /tmp
 
 ```
 root@rescue:~# cd /tmp
@@ -137,8 +150,10 @@ root@rescue:~# cd /tmp
 
 Nous lançons une machine virtuelle à l'aide de QEmu.
 
+> qemu-system-x86_64 -curses -drive file=miniroot60.fs -drive file=/dev/sda -net nic -net user
+
 ```
-root@rescue:/tmp# qemu-system-x86_64 -curses -drive file=miniroot60.fs -drive fi                                                                                                                                                           le=/dev/sda -net nic -net user
+root@rescue:/tmp# qemu-system-x86_64 -curses -drive file=miniroot60.fs -drive file=/dev/sda -net nic -net user
 ```
 
 Parfait ! L'installation de OpenBSD commence...
@@ -156,6 +171,10 @@ Control-C, but this can leave your system in an inconsistent state.
 
 Ici nous choisissons le _keyboard_ que nous souhaitons.
 
+> L
+
+> us
+
 ```
 Choose your keyboard layout ('?' or 'L' for list) [default] L
 Available layouts: be br cf de dk es fr hu is it jp la lt lv nl no pl pt ru sf s
@@ -171,6 +190,14 @@ System hostname? (short form, e.g. 'foo') hostname
 ```
 
 Puis nous configurons le réseau en DHCP.
+
+> em0
+
+> dhcp
+
+> none
+
+> done
 
 ```
 Available network interfaces are: em0 vlan0.
@@ -199,6 +226,12 @@ Nous devons bien entendu démarrer le service _sshd_ par défaut. Sinon il ne no
 
 Nous n'avons pas l'utilité du service _X Window System_ du fait que le serveur sera uniquement piloté par le mode console. En revanche, pour les personnes souhaitant avoir un _remote desktop_, il faudra activer cette option. Cependant pas de panique, il sera toujours possible de le faire à posteriori.
 
+> yes
+
+> no
+
+> no
+
 ```
 Start sshd(8) by default? [yes]
 Do you expect to run the X Window System? [yes] no
@@ -216,12 +249,16 @@ Password for user username? (again)
 
 Comme dit plus haut, nous ne souhaitons pas que l'utilisateur root puisse se connecter en SSH. Beaucoup trop dangereux.
 
+> no
+
 ```
 WARNING: root is targeted by password guessing attacks, pubkeys are safer.
 Allow root ssh login? (yes, no, prohibit-password) [no]
 ```
 
 Enfin, la configuration de la _timezone_.
+
+> Europe/Paris
 
 ```
 What timezone are you in? ('?' for list) [Europe/Paris]
@@ -230,6 +267,16 @@ What timezone are you in? ('?' for list) [Europe/Paris]
 A présent, il est temps de configurer le partitionnement sur le disque-dur. Nous allons donc lister les disque-durs du serveur et choisir celui de notre choix. Dans notre exemple, il s'agira de **wd1**. Ensuite, nous utiliserons le **(W)hole disk** et nous ferons un **(A)uto layout**.
 
 L'opération prend un certain temps...
+
+> ?
+
+> wd1
+
+> w
+
+> a
+
+> done
 
 ```
 Available disks are: wd0 wd1.
@@ -307,6 +354,14 @@ dev, nosuid)
 
 Il nous faut configurer les _sets_. Les choix par défaut sont très bien.
 
+> http
+
+> none
+
+> ftp.fr.openbsd.org
+
+> pub/OpenBSD/6.0/amd64
+
 ```
 Let's install the sets!
 Location of sets? (cd0 disk http or 'done') [http]
@@ -316,6 +371,14 @@ Server directory? [pub/OpenBSD/6.0/amd64]
 ```
 
 Ici, nous désactivons certains _sets_. Mais surtout, nous activons le _set_ **bsd.mp**. Celui-ci est nécessaire pour l'utilisation d'un processeur multi-coeurs.
+
+> -g* -x*
+
+> bsd.mp
+
+> done
+
+> done
 
 ```
 Select sets by entering a set name, a file name pattern or 'all'. De-select
@@ -367,7 +430,23 @@ using the 'mail' command.
 
 Nous devons dorénavant configurer notre carte réseau.
 
+> cd /mnt/etc
+
+> ls hostname*
+
+> cat hostname.em0
+
+> echo inet 5.39.xx.xx 255.255.255.0 5.39.83.255 > hostname.em0
+
+> cat hostname.em0
+
+> echo 5.39.83.254 > mygate
+
+> cat mygate
+
 Puis terminons par un **halt**.
+
+> halt
 
 ```
 # cd /mnt/etc
