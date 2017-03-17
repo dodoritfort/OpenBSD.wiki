@@ -66,6 +66,8 @@ nameserver 213.186.33.99
 search ovh.net
 ```
 
+## Etape 2 : Préparation de l'installation
+
 Après quoi nous devons nous rendre sur notre interface client Kimsufi et paramétrer notre serveur pour qu'il démarre en mode rescue. Pour cela il suffit de cliquer sur le bouton **Netboot**, puis sur **Rescue** et enfin de sélectionner **rescue64-pro**. Valider en cliquant sur le bouton **Suivant**.
 
 Pour finir, nous cliquons sur le bouton **Redémarrer** pour faire un redémarrage à froid. L'opération prend quelques secondes/minutes.
@@ -141,6 +143,8 @@ root@rescue:/tmp# qemu-system-x86_64 -curses -drive file=miniroot60.fs -drive fi
 
 Parfait ! L'installation de OpenBSD commence...
 
+## Etape 3 : Installation de OpenBSD
+
 ```
 Welcome to the OpenBSD/amd64 6.0 installation program.
 (I)nstall, (U)pgrade, (A)utoinstall or (S)hell? i
@@ -150,6 +154,8 @@ pressing RETURN.  You can exit this program at any time by pressing
 Control-C, but this can leave your system in an inconsistent state.
 ```
 
+Ici nous choisissons le _keyboard_ que nous souhaitons.
+
 ```
 Choose your keyboard layout ('?' or 'L' for list) [default] L
 Available layouts: be br cf de dk es fr hu is it jp la lt lv nl no pl pt ru sf s
@@ -158,9 +164,13 @@ Choose your keyboard layout ('?' or 'L' for list) [default] us
 kbd: keyboard mapping set to us
 ```
 
+Nous définissons ensuite le nom d'hôte.
+
 ```
 System hostname? (short form, e.g. 'foo') hostname
 ```
+
+Puis nous configurons le réseau en DHCP.
 
 ```
 Available network interfaces are: em0 vlan0.
@@ -178,16 +188,24 @@ Using DNS domainname my.domain
 Using DNS nameservers at 10.0.2.3
 ```
 
+Spécification du mot de passe root. Idéalement, un minimum de 12 caractères avec des chiffres et des lettres puis au moins un caractère spécial.
+
 ```
 Password for root account? (will not echo)
 Password for root account? (again)
 ```
+
+Nous devons bien entendu démarrer le service _sshd_ par défaut. Sinon il ne nous sera pas possible de nous connecter à notre serveur.
+
+Nous n'avons pas l'utilité du service _X Window System_ du fait que le serveur sera uniquement piloté par le mode console. En revanche, pour les personnes souhaitant avoir un _remote desktop_, il faudra activer cette option. Cependant pas de panique, il sera toujours possible de le faire à posteriori.
 
 ```
 Start sshd(8) by default? [yes]
 Do you expect to run the X Window System? [yes] no
 Change the default console to com0? [no]
 ```
+
+Etape importante ! Il faut configurer un utilisateur, celui-ci servira à se connecter à distance à notre serveur. Pour des raisons de sécurité il n'est pas conseillé de permettre à l'utilisateur root de se connecter en SSH. Si tel était le cas, les attaquants pourraient simplement faire du _bruteforce_ via ce compte.
 
 ```
 Setup a user? (enter a lower-case loginname, or 'no') [no] username
@@ -196,14 +214,22 @@ Password for user username? (will not echo)
 Password for user username? (again)
 ```
 
+Comme dit plus haut, nous ne souhaitons pas que l'utilisateur root puisse se connecter en SSH. Beaucoup trop dangereux.
+
 ```
 WARNING: root is targeted by password guessing attacks, pubkeys are safer.
 Allow root ssh login? (yes, no, prohibit-password) [no]
 ```
 
+Enfin, la configuration de la _timezone_.
+
 ```
 What timezone are you in? ('?' for list) [Europe/Paris]
 ```
+
+A présent, il est temps de configurer le partitionnement sur le disque-dur. Nous allons donc lister les disque-durs du serveur et choisir celui de notre choix. Dans notre exemple, il s'agira de **wd1**. Ensuite, nous utiliserons le **(W)hole disk** et nous ferons un **(A)uto layout**.
+
+L'opération prend un certain temps...
 
 ```
 Available disks are: wd0 wd1.
@@ -279,6 +305,8 @@ al, nodev)
 dev, nosuid)
 ```
 
+Il nous faut configurer les _sets_. Les choix par défaut sont très bien.
+
 ```
 Let's install the sets!
 Location of sets? (cd0 disk http or 'done') [http]
@@ -286,6 +314,8 @@ HTTP proxy URL? (e.g. 'http://proxy:8080', or 'none') [none]
 HTTP Server? (hostname, list#, 'done' or '?') [ftp.fr.openbsd.org]
 Server directory? [pub/OpenBSD/6.0/amd64]
 ```
+
+Ici, nous désactivons certains _sets_. Mais surtout, nous activons le _set_ **bsd.mp**. Celui-ci est nécessaire pour l'utilisation d'un processeur multi-coeurs.
 
 ```
 Select sets by entering a set name, a file name pattern or 'all'. De-select
@@ -323,6 +353,9 @@ Saving configuration files...done.
 Making all device nodes...done.
 ```
 
+Bravo ! Votre installation OpenBSD est un succès !
+Ce n'est cependant pas terminé.
+
 ```
 CONGRATULATIONS! Your OpenBSD install has been successfully completed!
 To boot the new system, enter 'reboot' at the command prompt.
@@ -331,6 +364,10 @@ using the 'mail' command.
 
 #
 ```
+
+Nous devons dorénavant configurer notre carte réseau.
+
+Puis terminons par un **halt**.
 
 ```
 # cd /mnt/etc
@@ -351,7 +388,9 @@ The operating system has halted.
 Please press any key to reboot.
 ```
 
-__________
+A présent, il nous faut nous rendre une fois de plus sur notre interface Kimsufi et spécifier un démarrage sur le disque-dur puis effectuer à nouveau un redémarrage à froid de notre serveur.
+
+Une fois celui-ci redémarré, connectons-nous une fois de plus à celui-ci en SSH à l'aide de notre fidèle compagnon PuTTY mais cette fois-ci avec l'utilisateur que nous avons spécifié plus haut.
 
 ```
 login as: username
@@ -368,3 +407,5 @@ known fix for it exists, include that as well.
 
 $
 ```
+
+FIN.
