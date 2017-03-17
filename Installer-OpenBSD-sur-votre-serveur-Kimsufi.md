@@ -444,6 +444,16 @@ Nous devons dorénavant configurer notre carte réseau.
 
 > cat mygate
 
+> echo lookup file bind > /etc/resolv.conf
+
+> echo nameserver 213.186.33.99 > /etc/resolv.conf
+
+puis activer la gestion multi-coeurs.
+
+> mv /bsd /bsd.back
+
+> mv /bsd.mp /bsd
+
 Puis terminons par un **halt**.
 
 > halt
@@ -460,6 +470,10 @@ inet 5.39.xx.xx 255.255.255.0 5.39.83.255
 # echo 5.39.83.254 > mygate
 # cat mygate
 5.39.83.254
+# echo lookup file bind > /etc/resolv.conf
+# echo nameserver 213.186.33.99 > /etc/resolv.conf
+# mv /bsd /bsd.back
+# mv /bsd.mp /bsd
 # halt
 syncing disks... done
 
@@ -486,5 +500,10 @@ known fix for it exists, include that as well.
 
 $
 ```
+
+## Ressource(s)
+* [blog.meseira.net](https://blog.meseira.net/post/2016/12/21/install-openbsd-kimsufi/)
+* [ozgur.kazancci.com](https://ozgur.kazancci.com/2017/01/03/install-openbsd-6-0-on-kimsufisoyoustart-dedicated-server-without-ipmikvm/)
+* [nipil.org](https://nipil.org/2014/11/10/openbsd-5.6-sur-kimsufi-2g.html)
 
 FIN.
