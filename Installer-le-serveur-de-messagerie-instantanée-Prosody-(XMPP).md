@@ -21,6 +21,8 @@ A savoir que le double-tiret `--` sert à commenter les lignes.
 VirtualHost "votredomaine.fr"
 ```
 
+Documentation : https://prosody.im/doc/configure
+
 ## 3. Premier démarrage
 
 Après avoir configuré notre domaine, nous pouvons dès à présent démarrer notre serveur prosody.
