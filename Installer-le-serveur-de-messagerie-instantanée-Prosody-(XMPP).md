@@ -120,3 +120,5 @@ Prosody log files re-opened and config file reloaded. You may need to reload mod
 Stopped
 Started
 ```
+
+Documentation : https://prosody.im/doc/certificates
