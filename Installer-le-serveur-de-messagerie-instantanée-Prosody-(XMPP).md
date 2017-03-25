@@ -77,3 +77,46 @@ Pour supprimer un utilisateur.
 > prosodyctl deluser user@dodoritfort.xyz
 
 Documentation : http://prosody.im/doc/creating_accounts
+
+## 5. Configurer le mode SSL
+
+Commençons par générer le certificat.
+
+> prosodyctl cert generate votredomaine.fr
+
+```
+# prosodyctl cert generate votredomaine.fr
+Overwrite /var/prosody/votredomaine.fr.key?
+Overwrite /var/prosody/votredomaine.fr.cnf?
+Certificate written to /var/prosody/votredomaine.fr.crt
+```
+
+Puis spécifions cela dans le fichier de configuration.
+
+> nano /etc/prosody/prosody.cfg.lua
+
+```
+-- These are the SSL/TLS-related settings. If you don't want
+-- to use SSL/TLS, you may comment or remove this
+ssl = {
+        key = "/var/prosody/votredomaine.fr.key";
+        certificate = "/var/prosody/votredomaine.fr.crt";
+}
+```
+
+Ensuite on recharge la configuration et on redémarre le serveur.
+
+> prosodyctl reload
+
+```
+# prosodyctl reload
+Prosody log files re-opened and config file reloaded. You may need to reload modules for some changes to take effect.
+```
+
+> prosodyctl restart
+
+```
+# prosodyctl restart
+Stopped
+Started
+```
