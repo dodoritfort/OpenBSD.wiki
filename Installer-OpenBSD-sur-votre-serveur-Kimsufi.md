@@ -432,21 +432,21 @@ Nous devons dorénavant configurer notre carte réseau.
 
 > cd /mnt/etc
 
-> ls hostname*
+> ls /mnt/etc/hostname*
 
-> cat hostname.em0
+> cat /mnt/etc/hostname.em0
 
-> echo inet 5.39.xx.xx 255.255.255.0 5.39.xx.255 > hostname.em0
+> echo inet 5.39.xx.xx 255.255.255.0 5.39.xx.255 > /mnt/etc/hostname.em0
 
-> cat hostname.em0
+> cat /mnt/etc/hostname.em0
 
-> echo 5.39.xx.254 > mygate
+> echo 5.39.xx.254 > /mnt/etc/mygate
 
-> cat mygate
+> cat /mnt/etc/mygate
 
-> echo lookup file bind > /etc/resolv.conf
+> echo lookup file bind > /mnt/etc/resolv.conf
 
-> echo nameserver 213.186.33.99 >> /etc/resolv.conf
+> echo nameserver 213.186.33.99 >> /mnt/etc/resolv.conf
 
 puis activer la gestion multi-coeurs.
 
@@ -469,20 +469,20 @@ Puis terminons par un **halt**.
 
 ```
 # cd /mnt/etc
-# ls hostname*
+# ls /mnt/etc/hostname*
 hostname.em0
-# cat hostname.em0
+# cat /mnt/etc/hostname.em0
 dhcp
-# echo inet 5.39.xx.xx 255.255.255.0 5.39.83.255 > hostname.em0
-# cat hostname.em0
+# echo inet 5.39.xx.xx 255.255.255.0 5.39.83.255 > /mnt/etc/hostname.em0
+# cat /mnt/etc/hostname.em0
 inet 5.39.xx.xx 255.255.255.0 5.39.xx.255
-# echo 5.39.83.254 > mygate
-# cat mygate
+# echo 5.39.83.254 > /mnt/etc/mygate
+# cat /mnt/etc/mygate
 5.39.xx.254
-# echo lookup file bind > /etc/resolv.conf
-# echo nameserver 213.186.33.99 >> /etc/resolv.conf
-# mv /bsd /bsd.back
-# mv /bsd.mp /bsd
+# echo lookup file bind > /mnt/etc/resolv.conf
+# echo nameserver 213.186.33.99 >> /mnt/etc/resolv.conf
+# mv /mnt/bsd /mnt/bsd.sp
+# cp /mnt/bsd.mp /mnt/bsd
 # halt
 syncing disks... done
 
