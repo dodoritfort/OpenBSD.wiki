@@ -9,3 +9,9 @@ Interdire la connexion SSH en root `PermitRootLogin no`.
 Autoriser 6 tentatives de connexions maximum `MaxAuthTries 6`.
 
 Limiter à 10 le nombre de session `MaxSessions 10`.
+
+Puis recharger la configuration.
+
+> rcctl reload sshd
+
+Et bien entendu, nous devons nous déconnecter et reconnecter (sur le port 222 à présent).
