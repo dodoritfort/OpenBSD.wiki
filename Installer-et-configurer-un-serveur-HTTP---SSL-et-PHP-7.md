@@ -1,4 +1,4 @@
-# Installer et configurer un serveur HTTPS et PHP 7
+# Installer et configurer un serveur HTTP + SSL et PHP 7
 
 De base, OpenBSD embarque HTTPD en tant que serveur web et SQLite comme serveur de base de données.
 
