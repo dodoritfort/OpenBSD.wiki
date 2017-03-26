@@ -55,6 +55,17 @@ total 16
 -rw-r--r--  1 root  wheel  17 Mar 26 19:53 zip.ini
 ```
 
+Une chose importante avant de continuer mais surtout avant d'utiliser NextCloud... Il faut modifier le fichier de configuration PHP afin de lui signaler que nous voulons augmenter la taille maximale possible des fichiers en upload.
+
+> nano /etc/php-7.0.ini
+
+Puis nous modifions les lignes `post_max_size` et `upload_max_filesize` tel que ci-dessous afin d'augmenter ce volume à 5Go.
+
+```
+post_max_size = 5000M
+upload_max_filesize = 5000M
+```
+
 Puis nous redémarrons le service PHP.
 
 > rcctl restart php70_fpm
