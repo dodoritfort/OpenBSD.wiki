@@ -436,11 +436,11 @@ Nous devons dorénavant configurer notre carte réseau.
 
 > cat hostname.em0
 
-> echo inet 5.39.xx.xx 255.255.255.0 5.39.83.255 > hostname.em0
+> echo inet 5.39.xx.xx 255.255.255.0 5.39.xx.255 > hostname.em0
 
 > cat hostname.em0
 
-> echo 5.39.83.254 > mygate
+> echo 5.39.xx.254 > mygate
 
 > cat mygate
 
@@ -466,10 +466,10 @@ hostname.em0
 dhcp
 # echo inet 5.39.xx.xx 255.255.255.0 5.39.83.255 > hostname.em0
 # cat hostname.em0
-inet 5.39.xx.xx 255.255.255.0 5.39.83.255
+inet 5.39.xx.xx 255.255.255.0 5.39.xx.255
 # echo 5.39.83.254 > mygate
 # cat mygate
-5.39.83.254
+5.39.xx.254
 # echo lookup file bind > /etc/resolv.conf
 # echo nameserver 213.186.33.99 > /etc/resolv.conf
 # mv /bsd /bsd.back
