@@ -446,7 +446,7 @@ Nous devons dorénavant configurer notre carte réseau.
 
 > echo lookup file bind > /etc/resolv.conf
 
-> echo nameserver 213.186.33.99 > /etc/resolv.conf
+> echo nameserver 213.186.33.99 >> /etc/resolv.conf
 
 puis activer la gestion multi-coeurs.
 
