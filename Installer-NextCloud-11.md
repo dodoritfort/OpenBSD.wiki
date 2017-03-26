@@ -24,7 +24,7 @@ php-curl-7.0.8p0:curl-7.49.0: ok
 php-curl-7.0.8p0: ok
 ```
 
-Problème ! Nous constatons que certaines librairies sont manquantes. Il s'agit des sets X qui n'ont pas été installé lors de l'installation du système d'exploitation. Pour résoudre ce problème se rendre sur cette page.
+Problème ! Nous constatons que certaines librairies sont manquantes. Il s'agit des sets X qui n'ont pas été installé lors de l'installation du système d'exploitation. Pour résoudre ce problème se rendre sur [cette page](https://github.com/dodoritfort/OpenBSD/wiki/Installer-les-headers-X-manquants).
 
 Une fois le set X installé, on peut retenter l'installation de php-gd.
 
