@@ -7,4 +7,5 @@ Welcome to the OpenBSD wiki!
 5. [Configurer PacketFilter](https://github.com/dodoritfort/OpenBSD/wiki/Configurer-PacketFilter)
 6. [Installer le serveur de messagerie Prosody (XMPP)](https://github.com/dodoritfort/OpenBSD/wiki/Installer-le-serveur-de-messagerie-instantan%C3%A9e-Prosody-(XMPP))
 7. [Installer et configurer un serveur HTTP + SSL et PHP 7](https://github.com/dodoritfort/OpenBSD/wiki/Installer-et-configurer-un-serveur-HTTP---SSL-et-PHP-7)
-8. Installer le serveur proxy OpenVPN
+8. Installer NextCloud
+9. Installer le serveur proxy OpenVPN
