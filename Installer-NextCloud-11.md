@@ -65,3 +65,6 @@ php70_fpm(ok)
 php70_fpm(ok)
 ```
 
+Rendons-nous ensuite à l'adresse de notre serveur pour la configuration de NextCloud.
+
+`http://cloud.votredomaine.fr/`
