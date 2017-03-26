@@ -6,7 +6,24 @@ Prosody est un serveur de messagerie instantanée XMPP écrit en LUA. Ses object
 
 Rien de plus simple pour l'installer ! Il suffit d'exécuter la commande suivante.
 
-> pkg_add prosody
+> pkg_add -i prosody
+
+```
+# pkg_add -i prosody
+quirks-2.241 signed on 2016-07-26T16:56:10Z
+prosody-0.9.10p2:libidn-1.32p1: ok
+prosody-0.9.10p2:lua-5.1.5p6: ok
+prosody-0.9.10p2:luafs-1.6.3p0: ok
+prosody-0.9.10p2:luadbi-0.5p0: ok
+prosody-0.9.10p2:luazlib-20100731p2: ok
+prosody-0.9.10p2:luasocket-3.0rc1p1: ok
+prosody-0.9.10p2:luasec-0.6p0: ok
+prosody-0.9.10p2:luaexpat-1.3.0p0: ok
+prosody-0.9.10p2: ok
+The following new rcscripts were installed: /etc/rc.d/prosody
+See rcctl(8) for details.
+Look in /usr/local/share/doc/pkg-readmes for extra documentation.
+```
 
 ## 2. Configuration minimale
 
