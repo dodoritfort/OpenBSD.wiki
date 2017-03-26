@@ -450,9 +450,18 @@ Nous devons dorénavant configurer notre carte réseau.
 
 puis activer la gestion multi-coeurs.
 
-> mv /bsd /bsd.back
+> ls -l /mnt/bsd*
 
-> mv /bsd.mp /bsd
+```
+# ls -l /mnt/bsd*
+-rw-r--r--  1 root  wheel  10504752 Mar 26 06:42 /mnt/bsd
+-rw-r--r--  1 root  wheel  10554411 Mar 26 06:42 /mnt/bsd.mp
+-rw-r--r--  1 root  wheel   7905392 Mar 26 06:42 /mnt/bsd.rd
+```
+
+> mv /mnt/bsd /mnt/bsd.sp
+
+> cp /mnt/bsd.mp /mnt/bsd
 
 Puis terminons par un **halt**.
 
