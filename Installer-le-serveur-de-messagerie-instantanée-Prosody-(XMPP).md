@@ -104,9 +104,23 @@ Commençons par générer le certificat.
 > prosodyctl cert generate votredomaine.fr
 
 ```
-# prosodyctl cert generate votredomaine.fr
-Overwrite /var/prosody/votredomaine.fr.key?
-Overwrite /var/prosody/votredomaine.fr.cnf?
+# prosodyctl cert generate dodoritfort.xyz
+Choose key size (2048): 2048
+Generating RSA private key, 2048 bit long modulus
+...............................................+++
+...........................+++
+e is 65537 (0x10001)
+Key written to /var/prosody/votredomaine.fr.key
+Please provide details to include in the certificate config file.
+Leave the field empty to use the default value or '.' to exclude the field.
+countryName (GB): FR
+localityName (The Internet): 
+organizationName (Your Organisation): 
+organizationalUnitName (XMPP Department):
+commonName (votredomaine.fr):
+emailAddress (xmpp@votredomaine.fr):
+
+Config written to /var/prosody/votredomaine.fr.cnf
 Certificate written to /var/prosody/votredomaine.fr.crt
 ```
 
