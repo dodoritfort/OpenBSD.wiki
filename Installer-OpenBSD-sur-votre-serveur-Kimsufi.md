@@ -480,7 +480,7 @@ inet 5.39.xx.xx 255.255.255.0 5.39.xx.255
 # cat mygate
 5.39.xx.254
 # echo lookup file bind > /etc/resolv.conf
-# echo nameserver 213.186.33.99 > /etc/resolv.conf
+# echo nameserver 213.186.33.99 >> /etc/resolv.conf
 # mv /bsd /bsd.back
 # mv /bsd.mp /bsd
 # halt
