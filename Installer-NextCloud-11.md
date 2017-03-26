@@ -24,6 +24,20 @@ php-curl-7.0.8p0:curl-7.49.0: ok
 php-curl-7.0.8p0: ok
 ```
 
+Problème ! Nous constatons que certaines librairies sont manquantes. Il s'agit des sets X qui n'ont pas été installé lors de l'installation du système d'exploitation. Pour résoudre ce problème se rendre sur cette page.
+
+Une fois le set X installé, on peut retenter l'installation de php-gd.
+
+> pkg_add -i php-gd-7.0.8p0
+
+```
+# pkg_add -i php-gd-7.0.8p0
+quirks-2.241 signed on 2016-07-26T16:56:10Z
+php-gd-7.0.8p0: ok
+```
+
+Parfait !
+
 Nous activons ensuite ces extensions.
 
 > cp /etc/php-7.0.sample/* /etc/php-7.0/
@@ -34,10 +48,11 @@ Voici le résultat de cette copie.
 
 ```
 # ls -l /etc/php-7.0/
-total 12
--rw-r--r--  1 root  wheel  18 Mar 26 19:29 curl.ini
--rw-r--r--  1 root  wheel  26 Mar 26 19:29 opcache.ini
--rw-r--r--  1 root  wheel  17 Mar 26 19:29 zip.ini
+total 16
+-rw-r--r--  1 root  wheel  18 Mar 26 19:53 curl.ini
+-rw-r--r--  1 root  wheel  16 Mar 26 19:53 gd.ini
+-rw-r--r--  1 root  wheel  26 Mar 26 19:53 opcache.ini
+-rw-r--r--  1 root  wheel  17 Mar 26 19:53 zip.ini
 ```
 
 Puis nous redémarrons le service PHP.
