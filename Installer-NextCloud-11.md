@@ -76,6 +76,50 @@ php70_fpm(ok)
 php70_fpm(ok)
 ```
 
+Enfin, nous modifions le fichier de configuration du serveur httpd pour lui spécifier que notre cloud doit pouvoir accepter des upload à hauteur de 513Mb maximum.
+
+> nano /etc/httpd.conf
+
+```
+server "cloud.votredomaine.fr" {
+        listen on * port 80
+        block return 301 "https://$SERVER_NAME$REQUEST_URI"
+}
+
+server "cloud.votredomaine.fr" {
+        listen on $ext_addr tls port 443
+        root "/htdocs/cloud/"
+        directory index index.php
+        tls {
+                key "/etc/letsencrypt/live/cloud.votredomaine.fr/privkey.pem"
+                certificate "/etc/letsencrypt/live/cloud.votredomaine.fr/fullchain.pem"
+        }
+        hsts
+
+        # Set max upload size to 513M (in bytes)
+        connection max request body 537919488
+
+        # First deny access to the specified files
+        location "/db_structure.xml" { block }
+        location "/.ht*"             { block }
+        location "/README"           { block }
+        location "/data*"            { block }
+        location "/config*"          { block }
+
+        location "/*.php*" {
+                fastcgi socket "/run/php-fpm.sock"
+        }
+}
+```
+
+On vérifie la configuration, on al recharge et enfin on redémarre.
+
+> httpd -n
+
+> rcctl reload httpd
+
+> rcctl restart httpd
+
 Rendons-nous ensuite à l'adresse de notre serveur pour la configuration de NextCloud.
 
 `http://cloud.votredomaine.fr/`
