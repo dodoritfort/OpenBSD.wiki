@@ -66,6 +66,8 @@ post_max_size = 5000M
 upload_max_filesize = 5000M
 ```
 
+Documentation : [https://docs.nextcloud.com/server/9/admin_manual/configuration_files/big_file_upload_configuration.html](https://docs.nextcloud.com/server/9/admin_manual/configuration_files/big_file_upload_configuration.html)
+
 Puis nous redémarrons le service PHP.
 
 > rcctl restart php70_fpm
