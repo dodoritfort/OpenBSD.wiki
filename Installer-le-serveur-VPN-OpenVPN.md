@@ -76,7 +76,7 @@ push "redirect-gateway def1"
 # https://www.fdn.fr/actions/dns/
 push "dhcp-option DNS 80.67.169.12"
 # Si le serveur a son propre resolveur
-#▒push "dhcp-option DNS 10.8.0.1"
+# push "dhcp-option DNS 10.8.0.1"
 
 # les certificats
 ca /etc/openvpn/certs/ca.crt
