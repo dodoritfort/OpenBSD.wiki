@@ -1,4 +1,8 @@
-Welcome to the OpenBSD wiki!
+# Bienvenue sur le wiki OpenBSD !
+
+Vous trouverez ici diverses informations pour utiliser OpenBSD en tant que serveur.
+
+Table des matières :
 
 1. [Installer OpenBSD sur votre serveur Kimsufi](https://github.com/dodoritfort/OpenBSD/wiki/Installer-OpenBSD-sur-votre-serveur-Kimsufi)
 2. [Installer et configurer Nano](https://github.com/dodoritfort/OpenBSD/wiki/Installer-et-configurer-Nano)
