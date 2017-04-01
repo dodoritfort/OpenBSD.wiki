@@ -9,4 +9,4 @@ Welcome to the OpenBSD wiki!
 7. [Installer et configurer un serveur HTTP + SSL et PHP 7](https://github.com/dodoritfort/OpenBSD/wiki/Installer-et-configurer-un-serveur-HTTP---SSL-et-PHP-7)
 8. [Installer NextCloud 11](https://github.com/dodoritfort/OpenBSD/wiki/Installer-NextCloud-11)
 9. [Installer les headers X manquants](https://github.com/dodoritfort/OpenBSD/wiki/Installer-les-headers-X-manquants)
-10. Installer le serveur proxy OpenVPN
+10. [Installer le serveur VPN OpenVPN](https://github.com/dodoritfort/OpenBSD/wiki/Installer-le-serveur-VPN-OpenVPN)
