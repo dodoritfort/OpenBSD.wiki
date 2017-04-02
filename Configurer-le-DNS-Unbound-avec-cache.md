@@ -1,5 +1,7 @@
 # Configurer le DNS Unbound avec cache
 
+> ftp -o /var/unbound/etc/root.hints ftp://FTP.INTERNIC.NET/domain/named.cache
+
 > nano /var/unbound/etc/unbound.conf
 
 ```
@@ -19,6 +21,9 @@ server:
         # addresses are available, they are used randomly to counter spoofing
         #outgoing-interface: 192.0.2.1
         #outgoing-interface: 2001:db8::53
+
+        # Fichier à récupérer sur ftp://FTP.INTERNIC.NET/domain/named.cache
+        root-hints: "/var/unbound/etc/root.hints"
 
         access-control: 0.0.0.0/0 refuse
         access-control: 127.0.0.0/8 allow
