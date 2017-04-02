@@ -40,6 +40,15 @@ pass in on $ext_if proto tcp to any port $port_ssh flags S/SA keep state \
         (max-src-conn 3, max-src-conn-rate 3/60, overload <ssh_abuse> flush global)
 ```
 
+Vérifier la configuration sans l'injecter
+> pfctl -nf /etc/pf.conf
+
+Recharger la configuration à chaud
+> pfctl -f /etc/pf.conf
+
+Voir les règles chargées
+> pfctl -s rules
+
 Afficher les flux en temps réel
 > tcpdump -n -e -ttt -i pflog0
 
@@ -55,9 +64,5 @@ Pour supprimer une adresse IP de la blackliste
 Vider les règles du pare feu
 > pfctl -F all
 
-Vérifier la configuration sans l'injecter
-> pfctl -nf /etc/pf.conf
-
-Recharger à chaud la configuration
-> pfctl -f /etc/pf.conf
-
+Voir les connexions en cours
+> pfctl -s states
