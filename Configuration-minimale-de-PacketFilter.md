@@ -40,6 +40,12 @@ pass in on $ext_if proto tcp to any port $port_ssh flags S/SA keep state \
         (max-src-conn 3, max-src-conn-rate 3/60, overload <ssh_abuse> flush global)
 ```
 
+Activer PacketFilter
+> pfctl -e
+
+Désactiver PacketFilter
+> pfctl -d
+
 Vérifier la configuration sans l'injecter
 > pfctl -nf /etc/pf.conf
 
