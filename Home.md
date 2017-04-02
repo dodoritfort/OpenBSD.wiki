@@ -8,7 +8,7 @@ Table des matières :
 2. [Installer et configurer Nano](https://github.com/dodoritfort/OpenBSD/wiki/Installer-et-configurer-Nano)
 3. [Configurer DOAS](https://github.com/dodoritfort/OpenBSD/wiki/Configurer-DOAS)
 4. [Configurer SSH](https://github.com/dodoritfort/OpenBSD/wiki/Configurer-SSH)
-5. [Configurer PacketFilter](https://github.com/dodoritfort/OpenBSD/wiki/Configurer-PacketFilter)
+5. [Configuration minimale de PacketFilter](https://github.com/dodoritfort/OpenBSD/wiki/Configuration-minimale-de-PacketFilter)
 6. [Installer le serveur de messagerie Prosody (XMPP)](https://github.com/dodoritfort/OpenBSD/wiki/Installer-le-serveur-de-messagerie-instantan%C3%A9e-Prosody-(XMPP))
 7. [Installer et configurer un serveur HTTP + SSL et PHP 7](https://github.com/dodoritfort/OpenBSD/wiki/Installer-et-configurer-un-serveur-HTTP---SSL-et-PHP-7)
 8. [Installer NextCloud 11](https://github.com/dodoritfort/OpenBSD/wiki/Installer-NextCloud-11)
