@@ -123,4 +123,6 @@ nameserver 127.0.0.1
 
 Documentation : [http://man.openbsd.org/unbound.conf](http://man.openbsd.org/unbound.conf)
 
+Documentation : [https://www.unbound.net/documentation/unbound.conf.html](https://www.unbound.net/documentation/unbound.conf.html)
+
 Documentation : [http://obsd4a.net/wiki/doku.php?id=network:config:unbound_dnssec](http://obsd4a.net/wiki/doku.php?id=network:config:unbound_dnssec)
