@@ -14,6 +14,7 @@ Table des matières :
 8. [Installer NextCloud 11](https://github.com/dodoritfort/OpenBSD/wiki/Installer-NextCloud-11)
 9. [Installer les headers X manquants](https://github.com/dodoritfort/OpenBSD/wiki/Installer-les-headers-X-manquants)
 10. [Installer le serveur VPN OpenVPN](https://github.com/dodoritfort/OpenBSD/wiki/Installer-le-serveur-VPN-OpenVPN)
+11. [Configurer le DNS Unbound avec cache](https://github.com/dodoritfort/OpenBSD/wiki/Configurer-le-DNS-Unbound-avec-cache)
 
 ## Fichier(s) de configuration
 
