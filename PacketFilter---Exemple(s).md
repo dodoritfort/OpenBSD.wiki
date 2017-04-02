@@ -39,19 +39,20 @@ block return in on ! lo0 proto tcp to port 6000:6010
 #  SSH - Anti BruteForce  #
 ###########################
 block in log quick proto tcp from <ssh_abuse> to any port $port_ssh
-pass in on $ext_if proto tcp to any port $port_ssh flags S/SA keep state \
+pass in on $ext_if proto tcp to any port $port_ssh flags S/SA mdulate state \
         (max-src-conn 3, max-src-conn-rate 3/60, overload <ssh_abuse> flush global)
 
 ################################
 #  HTTP(S) -  Anti BruteForce  #
 ################################
+block in log quick proto tcp from <http_abuse> to any port $post_http
 pass in on $ext_if proto tcp to any port $port_http flags S/SA modulate state \
-     (max-src-conn 100, max-src-conn-rate 40/5, overload <http_abuse> flush)
+        (max-src-conn 100, max-src-conn-rate 40/5, overload <http_abuse> flush)
 
 #########
 #  VPN  #
 #########
-pass in quick on $tun_if keep state
+pass in quick on $tun_if synproxy state # keep state
 pass out on $ext_if from 10.8.0.0/24 to any nat-to ($ext_if)
 ```
 
