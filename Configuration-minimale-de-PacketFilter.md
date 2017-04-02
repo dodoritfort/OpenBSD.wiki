@@ -7,18 +7,23 @@
 #
 # See pf.conf(5) and /etc/examples/pf.conf
 
-## MACRO ##
-ext_if = "em0"
-port_ssh = "22"
-port_ftp = "21"
-set skip on lo
-set limit table-entries 400000
+###########
+#  MACRO  #
+###########
+ext_if = "em0"                  # Interface
+port_ssh = "22"                 # Port SSH
+set skip on lo                  # Pas de filtre en local
+set limit table-entries 400000  # Nombre d entree maximale dans une table
 
-## TABLES ##
+######################
+#  TABLES Blacklist  #
+######################
 table <ssh_abuse> persist
-table <ftp_abuse> persist
 
-## Protection contre l'usurpation de l'adresse IP  ##
+#####################################################
+#  Protection contre l'usurpation de l'adresse IP   #
+#####################################################
+block in quick from urpf-failed
 antispoof for $ext_if
 
 block return    # block stateless traffic
@@ -27,13 +32,12 @@ pass            # establish keep-state
 # By default, do not permit remote connections to X11
 block return in on ! lo0 proto tcp to port 6000:6010
 
-## SSH - Anti BruteForce ##
+###########################
+#  SSH - Anti BruteForce  #
+###########################
 block in log quick proto tcp from <ssh_abuse> to any port $port_ssh
-pass in on $ext_if proto tcp to any port $port_ssh flags S/SA keep state (max-src-conn 5, max-src-conn-rate 5/60, $
-
-## FTP - Anti BruteForce ##
-block in log quick proto tcp from <ftp_abuse> to any port $port_ftp
-pass in on $ext_if proto tcp to any port $port_ftp flags S/SA keep state (max-src-conn 5, max-src-conn-rate 5/60, $
+pass in on $ext_if proto tcp to any port $port_ssh flags S/SA keep state \
+        (max-src-conn 3, max-src-conn-rate 3/60, overload <ssh_abuse> flush global)
 ```
 
 Afficher les flux en temps réel
