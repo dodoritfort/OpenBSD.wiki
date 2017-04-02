@@ -37,6 +37,10 @@ server:
         access-control: ::0/0 refuse
         access-control: ::1 allow
 
+        harden-below-nxdomain: yes
+        harden-dnssec-stripped: yes
+        harden-referral-path: yes
+
         hide-identity: yes
         hide-version: yes
 
