@@ -72,3 +72,5 @@ Vider les règles du pare feu
 
 Voir les connexions en cours
 > pfctl -s states
+
+Documentation : [http://man.openbsd.org/pf.conf](http://man.openbsd.org/pf.conf)
