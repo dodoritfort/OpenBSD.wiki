@@ -146,3 +146,5 @@ Documentation : [https://www.unbound.net/documentation/unbound.conf.html](https:
 Documentation : [http://obsd4a.net/wiki/doku.php?id=network:config:unbound_dnssec](http://obsd4a.net/wiki/doku.php?id=network:config:unbound_dnssec)
 
 Documentation : [https://calomel.org/unbound_dns.html](https://calomel.org/unbound_dns.html)
+
+Documentation : [https://homeserver-diy.net/wiki/index.php?title=Installer_et_configurer_son_serveur_DNS_connect%C3%A9_aux_serveurs_root_avec_Unbound](https://homeserver-diy.net/wiki/index.php?title=Installer_et_configurer_son_serveur_DNS_connect%C3%A9_aux_serveurs_root_avec_Unbound)
