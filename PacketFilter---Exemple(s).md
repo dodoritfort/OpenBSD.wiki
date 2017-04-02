@@ -52,7 +52,7 @@ pass in on $ext_if proto tcp to any port $port_http flags S/SA modulate state \
 #########
 #  VPN  #
 #########
-pass in quick on $tun_if synproxy state # keep state
+pass in quick on $tun_if synproxy state
 pass out on $ext_if from 10.8.0.0/24 to any nat-to ($ext_if)
 ```
 
