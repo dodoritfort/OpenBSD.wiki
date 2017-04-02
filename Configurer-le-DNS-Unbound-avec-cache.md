@@ -11,12 +11,30 @@ ftp -o /var/unbound/etc/root.hints ftp://FTP.INTERNIC.NET/domain/named.cache
 
 > unbound-anchor -u _unbound -a "/var/unbound/db/root.key" 
 
+Vérifier le nombre de coeurs du CPU utilisé.
+
+> sysctl hw.ncpu
+
+> sysctl hw.ncpufound
+
+```
+# sysctl hw.ncpu
+hw.ncpu=4
+# sysctl hw.ncpufound
+hw.ncpufound=4
+```
+
+Nous pourrons donc spécifier dans le fichier de configuration que notre processeur est composé de 4 coeurs.
+
 > nano /var/unbound/etc/unbound.conf
 
 ```
 # $OpenBSD: unbound.conf,v 1.7 2016/03/30 01:41:25 sthen Exp $
 
 server:
+        # Nombre de coeurs sur le CPU
+        num-threads: 4
+
         interface: 127.0.0.1
         #interface: 127.0.0.1@5353      # listen on alternative port
         interface: ::1
