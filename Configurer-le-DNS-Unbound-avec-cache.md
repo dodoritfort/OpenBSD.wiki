@@ -1,4 +1,4 @@
-# Configurer le résolveur Unbound avec cache
+# Configurer le DNS Unbound avec cache
 
 > nano /var/unbound/etc/unbound.conf
 
