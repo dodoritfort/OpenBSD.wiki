@@ -1,4 +1,4 @@
-# Configurer PacketFilter
+# Configuration minimale de PacketFilter
 
 > nano /etc/pf.conf
 
