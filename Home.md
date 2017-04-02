@@ -18,3 +18,4 @@ Table des matières :
 ## Fichier(s) de configuration
 
 * [PacketFilter - Exemple(s)](https://github.com/dodoritfort/OpenBSD/wiki/PacketFilter---Exemple(s))
+* [HTTPD - Exemple(s)](https://github.com/dodoritfort/OpenBSD/wiki/HTTPD---Exemple(s))
