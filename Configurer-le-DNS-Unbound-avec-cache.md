@@ -9,6 +9,8 @@
 ftp -o /var/unbound/etc/root.hints ftp://FTP.INTERNIC.NET/domain/named.cache
 ```
 
+> unbound-anchor -u _unbound -a "/var/unbound/db/root.key" 
+
 > nano /var/unbound/etc/unbound.conf
 
 ```
