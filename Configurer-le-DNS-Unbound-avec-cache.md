@@ -2,6 +2,13 @@
 
 > ftp -o /var/unbound/etc/root.hints ftp://FTP.INTERNIC.NET/domain/named.cache
 
+> nano /etc/monthly.local
+
+```
+# Télécharge la liste des DNS Root pour Unbound
+ftp -o /var/unbound/etc/root.hints ftp://FTP.INTERNIC.NET/domain/named.cache
+```
+
 > nano /var/unbound/etc/unbound.conf
 
 ```
@@ -92,6 +99,7 @@ remote-control:
 > nano /etc/weekly.local
 
 ```
+# Permet de faire la vérification DNSSEC
 unbound-anchor -a "/var/unbound/db/root.key"
 ```
 
