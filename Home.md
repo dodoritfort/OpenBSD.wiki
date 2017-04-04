@@ -16,6 +16,10 @@ Table des matières :
 10. [Installer le serveur VPN OpenVPN](https://github.com/dodoritfort/OpenBSD/wiki/Installer-le-serveur-VPN-OpenVPN)
 11. [Configurer le DNS Unbound avec cache](https://github.com/dodoritfort/OpenBSD/wiki/Configurer-le-DNS-Unbound-avec-cache)
 
+## Maintenance
+
+1. [Monter les partitions OpenBSD sous FreeBSD11.0-Rescue](https://github.com/dodoritfort/OpenBSD/wiki/Monter-les-partitions-OpenBSD-sous-FreeBSD11.0-Rescue)
+
 ## Fichier(s) de configuration
 
 * [PacketFilter - Exemple(s)](https://github.com/dodoritfort/OpenBSD/wiki/PacketFilter---Exemple(s))
