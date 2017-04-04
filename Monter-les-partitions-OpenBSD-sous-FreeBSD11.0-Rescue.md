@@ -67,3 +67,5 @@ drwxr-xr-x   2 root  wheel       512 Mar 26 08:38 var
 ```
 
 Bingo !
+
+Documentation : [http://wiki.euserv.com/index.php/Manual_FreeBSD_Rescue_System/en](http://wiki.euserv.com/index.php/Manual_FreeBSD_Rescue_System/en)
