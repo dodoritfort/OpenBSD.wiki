@@ -2,6 +2,19 @@
 
 > pkg_add -i openvpn openvpn_bsdauth easy-rsa
 
+```
+# pkg_add -i openvpn openvpn_bsdauth easy-rsa
+quirks-2.241 signed on 2016-07-26T16:56:10Z
+openvpn-2.3.11:lzo2-2.09: ok
+openvpn-2.3.11: ok
+openvpn_bsdauth-7p0: ok
+easy-rsa-3.0.1:openssl-1.0.2h: ok
+easy-rsa-3.0.1: ok
+Look in /usr/local/share/doc/pkg-readmes for extra documentation.
+--- +openssl-1.0.2h -------------------
+You may wish to add /usr/local/lib/eopenssl/man to /etc/man.conf
+```
+
 > install -m 700 -d /etc/openvpn/private
 
 > install -m 755 -d /etc/openvpn/certs
