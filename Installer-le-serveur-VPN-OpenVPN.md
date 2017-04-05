@@ -103,7 +103,11 @@ Data Base Updated
 > ./easyrsa gen-dh
 
 ```
+# ./easyrsa gen-dh
 
+Note: using Easy-RSA configuration from: ./vars
+Generating DH parameters, 4096 bit long safe prime, generator 2
+This is going to take a long time
 ```
 
 > ./easyrsa gen-crl
