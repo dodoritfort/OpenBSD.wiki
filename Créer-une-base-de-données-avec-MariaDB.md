@@ -195,3 +195,17 @@ installation should now be secure.
 
 Thanks for using MariaDB!
 ```
+
+> install -d -m 0711 -o _mysql -g _mysql /var/www/var/run/mysql
+
+> nano /etc/my.cnf
+
+```
+[client]
+	socket = /var/www/var/run/mysql/mysql.sock
+
+[mysqld]
+	socket = /var/www/var/run/mysql/mysql.sock
+```
+
+> rcctl restart mysqld
