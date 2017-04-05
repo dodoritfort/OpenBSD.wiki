@@ -44,13 +44,57 @@ set_var EASYRSA_KEY_SIZE        4096
 
 > ./easyrsa init-pki
 
+```
+# ./easyrsa init-pki
+
+Note: using Easy-RSA configuration from: ./vars
+
+init-pki complete; you may now create a CA or requests.
+Your newly created PKI dir is: /tmp/openvpn/pki
+```
+
 > ./easyrsa build-ca nopass
+
+```
+# ./easyrsa build-ca nopass
+
+Note: using Easy-RSA configuration from: ./vars
+Generating a 4096 bit RSA private key
+................................++
+........................++
+writing new private key to '/tmp/openvpn/pki/private/ca.key.vzoRmOw16U'
+-----
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Common Name (eg: your user, host, or server name) [Easy-RSA CA]:
+
+CA creation complete and you may now import and sign cert requests.
+Your new CA certificate file for publishing is at:
+/tmp/openvpn/pki/ca.crt
+```
 
 > ./easyrsa build-server-full server nopass
 
+```
+
+```
+
 > ./easyrsa gen-dh
 
+```
+
+```
+
 > ./easyrsa gen-crl
+
+```
+
+```
 
 > chown -R _openvpn:wheel pki/*
 
