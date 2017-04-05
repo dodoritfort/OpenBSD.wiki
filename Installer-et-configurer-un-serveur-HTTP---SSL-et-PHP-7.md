@@ -31,6 +31,8 @@ Nous allons commencer copier un exemple de fichier de configuration.
 
 Puis nous le modifions selon nos besoins.
 
+> nano /etc/httpd.conf
+
 ```
 # $OpenBSD: httpd.conf,v 1.14 2015/02/04 08:39:35 florian Exp $
 
