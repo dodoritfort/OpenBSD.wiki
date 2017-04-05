@@ -81,7 +81,23 @@ Your new CA certificate file for publishing is at:
 > ./easyrsa build-server-full server nopass
 
 ```
+# ./easyrsa build-server-full server nopass
 
+Note: using Easy-RSA configuration from: ./vars
+Generating a 4096 bit RSA private key
+................................................................++
+........................................................................................................................++
+writing new private key to '/tmp/openvpn/pki/private/server.key.ZwVuZpJIRM'
+-----
+Using configuration from /tmp/openvpn/openssl-1.0.cnf
+Check that the request matches the signature
+Signature ok
+The Subject's Distinguished Name is as follows
+commonName            :ASN.1 12:'server'
+Certificate is to be certified until Apr  3 17:01:11 2027 GMT (3650 days)
+
+Write out database with 1 new entries
+Data Base Updated
 ```
 
 > ./easyrsa gen-dh
