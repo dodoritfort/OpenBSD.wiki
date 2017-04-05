@@ -90,7 +90,7 @@ N'oublions pas non plus de créer un fichier index.php afin que par la suite nou
 
 Et attribuer ce dossier à son propriétaire.
 
-> chown -R root:daemon /var/www/htdocs/cloud
+> chown -R www:daemon /var/www/htdocs/cloud
 
 Nous pouvons à présent activer et démarrer le service `httpd`.
 
