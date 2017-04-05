@@ -45,7 +45,7 @@ pass in on $ext_if proto tcp to any port $port_ssh flags S/SA mdulate state \
 ################################
 #  HTTP(S) -  Anti BruteForce  #
 ################################
-block in log quick proto tcp from <http_abuse> to any port $post_http
+block in log quick proto tcp from <http_abuse> to any port $port_http
 pass in on $ext_if proto tcp to any port $port_http flags S/SA modulate state \
         (max-src-conn 100, max-src-conn-rate 40/5, overload <http_abuse> flush)
 
