@@ -1,5 +1,48 @@
 # 8. Installer NextCloud
 
+Pour commencer, nous avons besoin de l'outil `wget` pour télécharger l'archive NextCloud. Commençons donc par l'installer.
+
+> pkg_add -i wget
+
+```
+# pkg_add -i wget
+quirks-2.241 signed on 2016-07-26T16:56:10Z
+wget-1.18:pcre-8.38p0: ok
+wget-1.18:libunistring-0.9.6p0: ok
+wget-1.18:libpsl-0.13.0: ok
+wget-1.18: ok
+```
+
+Puis, téléchargeons l'archive NextCloud.
+
+> wget https://download.nextcloud.com/server/releases/nextcloud-11.0.2.tar.bz2
+
+```
+# wget https://download.nextcloud.com/server/releases/nextcloud-11.0.2.tar.bz2
+--2017-04-05 19:36:10--  https://download.nextcloud.com/server/releases/nextcloud-11.0.2.tar.bz2
+Resolving download.nextcloud.com (download.nextcloud.com)... 88.198.160.133
+Connecting to download.nextcloud.com (download.nextcloud.com)|88.198.160.133|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 38598274 (37M) [application/x-bzip2]
+Saving to: 'nextcloud-11.0.2.tar.bz2'
+
+nextcloud-11.0.2.tar.bz2     100%[=============================================>]  36.81M  9.37MB/s    in 5.4s
+
+2017-04-05 19:36:16 (6.88 MB/s) - 'nextcloud-11.0.2.tar.bz2' saved [38598274/38598274]
+```
+
+Puis nous devons la désarchiver.
+
+> tar xfvj nextcloud-11.0.2.tar.bz2
+
+Ensuite, nous déplaçons le dossier `nextcloud` à l'espace prévu par notre serveur web.
+
+> mv nextcloud/ /var/www/htdocs/
+
+Puis nous changeons les permissions sur ce dossier.
+
+> chown -R www:daemon /var/www/htdocs/nextcloud
+
 Pour fonctionner, NextCloud a besoin de certaines dépendances PHP. Nous allons donc procéder à leur installation.
 
 > pkg_add -i php-zip-7.0.8p0 php-gd-7.0.8p0 php-curl-7.0.8p0
@@ -90,7 +133,7 @@ server "cloud.votredomaine.fr" {
 
 server "cloud.votredomaine.fr" {
         listen on $ext_addr tls port 443
-        root "/htdocs/cloud/"
+        root "/htdocs/nextcloud/"
         directory index index.php
         tls {
                 key "/etc/letsencrypt/live/cloud.votredomaine.fr/privkey.pem"
