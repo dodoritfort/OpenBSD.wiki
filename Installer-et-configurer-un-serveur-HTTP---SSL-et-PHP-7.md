@@ -76,6 +76,14 @@ Ensuite, on vérifie que la configuration est OK.
 configuration OK
 ```
 
+Nous devons bien entendu créer le répertoire /var/www/htdocs/cloud au vue de la configuration ci-dessus.
+
+> mkdir /var/www/htdocs/cloud
+
+Et les attribuer le bon propriétaire.
+
+> chown -R root:daemon /var/www/htdocs/cloud
+
 Nous pouvons à présent activer et démarrer le service `httpd`.
 
 > rcctl enable httpd
