@@ -142,19 +142,49 @@ Nous avons les outils pour générer notre premier certificat.
 > certbot certonly --webroot --rsa-key-size 4096 -w /var/www/htdocs/cloud -d cloud.votredomaine.fr
 
 ```
-# certbot certonly --webroot --rsa-key-size 4096 -w /var/www/htdocs/nextcloud -d cloud.votredomaine.fr
+# certbot certonly --webroot --rsa-key-size 4096 -w /var/www/htdocs/cloud -d cloud.votredomaine.fr
+Enter email address (used for urgent notices and lost key recovery) (Enter 'c'
+to cancel):mail@votredomaine.fr
+
+-------------------------------------------------------------------------------
+Please read the Terms of Service at
+https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf. You must agree
+in order to register with the ACME server at
+https://acme-v01.api.letsencrypt.org/directory
+-------------------------------------------------------------------------------
+(A)gree/(C)ancel: A
+Failed authorization procedure. cloud.votredomaine.fr (http-01): urn:acme:error:unauthorized :: The client lacks sufficient authorization :: Invalid response from http://cloud.votredomaine.fr/.well-known/acme-challenge/k8p4DUFxGNVxxxxxxxxxxbTG3Gt8xxxxxxxxxxxdrnw: "<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<title>404 Not Found</title>
+"
 
 IMPORTANT NOTES:
- - Congratulations! Your certificate and chain have been saved at
-   /etc/letsencrypt/live/cloud.votredomaine.fr/fullchain.pem. Your
-   cert will expire on 2017-06-24. To obtain a new or tweaked version
-   of this certificate in the future, simply run certbot again. To
-   non-interactively renew *all* of your certificates, run "certbot
-   renew"
- - If you like Certbot, please consider supporting our work by:
+ - If you lose your account credentials, you can recover through
+   e-mails sent to mail@votredomaine.fr.
+ - The following errors were reported by the server:
 
-   Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
-   Donating to EFF:                    https://eff.org/donate-le
+   Domain: cloud.votredomaine.fr
+   Type:   unauthorized
+   Detail: Invalid response from
+   http://cloud.votredomaine.fr/.well-known/acme-challenge/k8p4DUFxGNxxxxxxxxxxObTG3Gt8xxxxxxxxxxxdrnw:
+   "<!DOCTYPE html>
+   <html>
+   <head>
+   <meta http-equiv="Content-Type" content="text/html;
+   charset=utf-8"/>
+   <title>404 Not Found</title>
+   "
+
+   To fix these errors, please make sure that your domain name was
+   entered correctly and the DNS A record(s) for that domain
+   contain(s) the right IP address.
+ - Your account credentials have been saved in your Certbot
+   configuration directory at /etc/letsencrypt. You should make a
+   secure backup of this folder now. This configuration directory will
+   also contain certificates and private keys obtained by Certbot so
+   making regular backups of this folder is ideal.
 ```
 
 Nous arrêtons notre service httpd pour pouvoir modifier notre fichier de configuration.
