@@ -39,7 +39,7 @@ block return in on ! lo0 proto tcp to port 6000:6010
 #  SSH - Anti BruteForce  #
 ###########################
 block in log quick proto tcp from <ssh_abuse> to any port $port_ssh
-pass in on $ext_if proto tcp to any port $port_ssh flags S/SA mdulate state \
+pass in on $ext_if proto tcp to any port $port_ssh flags S/SA modulate state \
         (max-src-conn 3, max-src-conn-rate 3/60, overload <ssh_abuse> flush global)
 
 ################################
