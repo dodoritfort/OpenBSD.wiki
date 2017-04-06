@@ -108,12 +108,22 @@ Data Base Updated
 Note: using Easy-RSA configuration from: ./vars
 Generating DH parameters, 4096 bit long safe prime, generator 2
 This is going to take a long time
+...............................+.............
+.............................................
+...........+................................ 
+DH parameters of size 4096 created at /tmp/openvpn/pki/dh.pem
 ```
 
 > ./easyrsa gen-crl
 
 ```
+# ./easyrsa gen-crl
 
+Note: using Easy-RSA configuration from: ./vars
+Using configuration from /tmp/openvpn/openssl-1.0.cnf
+
+An updated CRL has been created.
+CRL file: /tmp/openvpn/pki/crl.pem
 ```
 
 > chown -R _openvpn:wheel pki/*
