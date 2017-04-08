@@ -23,6 +23,10 @@ See rcctl(8) for details.
 Look in /usr/local/share/doc/pkg-readmes for extra documentation.
 ```
 
+> pkg_add -i php-pdo_mysql
+
+> pkg_add -i php-mysql
+
 > /usr/local/bin/mysql_install_db
 
 ```
