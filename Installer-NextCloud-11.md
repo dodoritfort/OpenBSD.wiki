@@ -45,7 +45,7 @@ Puis nous changeons les permissions sur ce dossier.
 
 Pour fonctionner, NextCloud a besoin de certaines dépendances PHP. Nous allons donc procéder à leur installation.
 
-> pkg_add -i php-zip-7.0.8p0 php-gd-7.0.8p0 php-curl-7.0.8p0
+> pkg_add -i php-zip php-gd php-curl php-intl php-bz2 pecl-redis icu4c
 
 ```
 # pkg_add -i php-zip-7.0.8p0 php-gd-7.0.8p0 php-curl-7.0.8p0
