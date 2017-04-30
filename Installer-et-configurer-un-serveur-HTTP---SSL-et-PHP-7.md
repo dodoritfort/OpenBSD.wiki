@@ -1,5 +1,7 @@
 # Installer et configurer un serveur HTTP + SSL et PHP 7
 
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
+
 De base, OpenBSD embarque HTTPD en tant que serveur web et SQLite comme serveur de base de données.
 
 Nous allons donc procéder à l'installation de PHP 7.
@@ -224,3 +226,5 @@ Si tout est ok, nous pouvons relancer notre service httpd.
 > rcctl start httpd
 
 Et voilà, le tour est joué !
+
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
