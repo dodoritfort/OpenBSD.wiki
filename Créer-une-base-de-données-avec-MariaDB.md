@@ -1,5 +1,7 @@
 # Créer une base de données avec MariaDB
 
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
+
 > pkg_add -i mariadb-server
 
 ```
@@ -237,3 +239,5 @@ MariaDB [(none)]>
 > CREATE USER 'nextcloud'@'localhost' IDENTIFIED BY 'votremotdepasse';
 
 > GRANT ALL PRIVILEGES ON nextcloud.* TO 'nextcloud'@'localhost';
+
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
