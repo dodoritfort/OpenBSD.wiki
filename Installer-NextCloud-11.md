@@ -1,5 +1,7 @@
 # 8. Installer NextCloud
 
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
+
 Pour commencer, nous avons besoin de l'outil `wget` pour télécharger l'archive NextCloud. Commençons donc par l'installer.
 
 > pkg_add -i wget
@@ -168,3 +170,5 @@ On vérifie la configuration, on al recharge et enfin on redémarre.
 Rendons-nous ensuite à l'adresse de notre serveur pour la configuration de NextCloud.
 
 `http://cloud.votredomaine.fr/`
+
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
