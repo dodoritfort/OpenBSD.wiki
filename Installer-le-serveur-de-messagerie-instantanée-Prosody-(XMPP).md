@@ -93,7 +93,7 @@ Pour changer le mot de passe d'un utilisateur.
 
 Pour supprimer un utilisateur.
 
-> prosodyctl deluser user@dodoritfort.xyz
+> prosodyctl deluser user@votredomaine.fr
 
 Documentation : http://prosody.im/doc/creating_accounts
 
@@ -104,7 +104,7 @@ Commençons par générer le certificat.
 > prosodyctl cert generate votredomaine.fr
 
 ```
-# prosodyctl cert generate dodoritfort.xyz
+# prosodyctl cert generate votredomaine.fr
 Choose key size (2048): 2048
 Generating RSA private key, 2048 bit long modulus
 ...............................................+++
