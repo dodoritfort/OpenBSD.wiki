@@ -1,5 +1,7 @@
 # Bienvenue sur le wiki OpenBSD !
 
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
+
 Vous trouverez ici diverses informations pour utiliser OpenBSD en tant que serveur.
 
 Table des matières :
@@ -16,12 +18,17 @@ Table des matières :
 10. [Installer le serveur VPN OpenVPN](https://github.com/dodoritfort/OpenBSD/wiki/Installer-le-serveur-VPN-OpenVPN)
 11. [Configurer le DNS Unbound avec cache](https://github.com/dodoritfort/OpenBSD/wiki/Configurer-le-DNS-Unbound-avec-cache)
 
+
 ## Maintenance
 
 1. [Installer les headers X manquants](https://github.com/dodoritfort/OpenBSD/wiki/Installer-les-headers-X-manquants)
 2. [Monter les partitions OpenBSD sous FreeBSD11.0-Rescue](https://github.com/dodoritfort/OpenBSD/wiki/Monter-les-partitions-OpenBSD-sous-FreeBSD11.0-Rescue)
 
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
+
 ## Fichier(s) de configuration
 
 * [PacketFilter - Exemple(s)](https://github.com/dodoritfort/OpenBSD/wiki/PacketFilter---Exemple(s))
 * [HTTPD - Exemple(s)](https://github.com/dodoritfort/OpenBSD/wiki/HTTPD---Exemple(s))
+
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
