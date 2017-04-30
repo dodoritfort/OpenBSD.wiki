@@ -1,5 +1,7 @@
 # HTTPD - Exemple(s)
 
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
+
 > nano /etc/httpd.conf
 
 ```
@@ -55,3 +57,5 @@ types {
 ```
 
 Documentation : [http://man.openbsd.org/httpd.conf](http://man.openbsd.org/httpd.conf)
+
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
