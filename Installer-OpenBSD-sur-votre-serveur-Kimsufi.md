@@ -1,5 +1,7 @@
 # Installer OpenBSD sur votre serveur Kimsufi
 
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
+
 ## Etape 1 : Installer le système d'exploitation et obtenir des informations
 
 Une fois notre serveur Kimsufi en poche, nous devons commencer par installer un système d’exploitation. 
@@ -516,3 +518,5 @@ $
 * [nipil.org](https://nipil.org/2014/11/10/openbsd-5.6-sur-kimsufi-2g.html)
 
 FIN.
+
+### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
