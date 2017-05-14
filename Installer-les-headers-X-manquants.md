@@ -1,7 +1,5 @@
 # Installer les headers X manquants
 
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
-
 Il faut effectuer ces manipulations en root.
 
 Nous téléchargeons les fichiers nécessaires.
@@ -47,5 +45,3 @@ Puis on extrait...
 Et enfin, on supprime les fichiers téléchargés et inutiles à présent.
 
 > rm xbase60.tgz xshare60.tgz
-
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
