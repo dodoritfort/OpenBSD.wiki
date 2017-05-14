@@ -1,7 +1,5 @@
 # Monter les partitions OpenBSD sous FreeBSD11.0-Rescue
 
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
-
 Nous devons commencer par récupérer le nom de notre disque-dur.
 
 > ls /dev/ada*
@@ -71,5 +69,3 @@ drwxr-xr-x   2 root  wheel       512 Mar 26 08:38 var
 Bingo !
 
 Documentation : [http://wiki.euserv.com/index.php/Manual_FreeBSD_Rescue_System/en](http://wiki.euserv.com/index.php/Manual_FreeBSD_Rescue_System/en)
-
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
