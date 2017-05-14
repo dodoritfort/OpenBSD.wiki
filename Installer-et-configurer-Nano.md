@@ -1,7 +1,5 @@
 # Installer et configurer Nano
 
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
-
 Tout d'abords, installons Nano.
 
 > pkg_add nano
@@ -71,5 +69,3 @@ Et on enregistre avec la combinaison de touche `CTRL + X` et on répond `Y`.
 Pour afficher le nombre de ligne dans Nano, on utilise la commande suivante `nano -c`.
 
 > nano -c ~/.nanorc
-
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
