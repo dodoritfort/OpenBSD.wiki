@@ -1,7 +1,5 @@
 # Installer le serveur de messagerie Prosody (XMPP)
 
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
-
 Prosody est un serveur de messagerie instantanée XMPP écrit en LUA. Ses objectifs sont d'être simple à configurer, d'être modulaire et de consommer peu de ressource système.
 
 ## 1. Installation
@@ -157,5 +155,3 @@ Started
 ```
 
 Documentation : https://prosody.im/doc/certificates
-
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
