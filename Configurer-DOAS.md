@@ -1,7 +1,5 @@
 # Configurer DOAS
 
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
-
 Créer le fichier de configuration `doas.conf`.
 
 > nano /etc/doas.conf
@@ -35,5 +33,3 @@ Update candidates: luazlib-20100731p2 -> luazlib-20100731p2
 Update candidates: nano-2.6.0 -> nano-2.6.0
 Update candidates: prosody-0.9.10p2 -> prosody-0.9.10p2
 ```
-
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
