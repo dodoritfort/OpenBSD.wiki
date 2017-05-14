@@ -1,7 +1,5 @@
 # Configurer SSH
 
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
-
 > nano /etc/ssh/sshd_config
 
 Changer le port de SSH `Port 222`.
@@ -17,5 +15,3 @@ Puis recharger la configuration.
 > rcctl reload sshd
 
 Et bien entendu, nous devons nous déconnecter et reconnecter (sur le port 222 à présent).
-
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
