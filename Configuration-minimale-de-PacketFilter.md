@@ -1,7 +1,5 @@
 # Configuration minimale de PacketFilter
 
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
-
 > nano /etc/pf.conf
 
 ```
@@ -76,5 +74,3 @@ Voir les connexions en cours
 > pfctl -s states
 
 Documentation : [http://man.openbsd.org/pf.conf](http://man.openbsd.org/pf.conf)
-
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
