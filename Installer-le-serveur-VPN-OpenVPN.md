@@ -1,7 +1,5 @@
 # Installer le serveur VPN OpenVPN
 
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
-
 > pkg_add -i openvpn openvpn_bsdauth easy-rsa
 
 ```
@@ -287,5 +285,3 @@ monpasswordvpn
 ```
 
 Importer ensuite la configuration dans OpenVPN GUI.
-
-### **Retrouvez plus d'articles sur http://wiki.dodoritfort.xyz/**
